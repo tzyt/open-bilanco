@@ -1,0 +1,860 @@
+# AÇIK BİLANÇO kanonik finansal tablo sözlüğü ve Türkçe kalem eşleştirme kuralları.
+# Şablonlar: standard (sanayi/ticaret/hizmet/holding/GYO), bank (banka/finans), insurance (sigorta)
+
+templates:
+  standard:
+    financial_group: "XI_29"
+    headline_line: "revenue"
+    headline_label: "Satışlar"
+    statements:
+      income:
+        bar_base_code: "revenue"
+        lines:
+          - code: "revenue"
+            label_tr: "Satışlar (Hasılat)"
+            order: 1
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "satış gelirleri"
+              - "hasılat"
+              - "satış hasılatı"
+              - "net satışlar"
+              - "esas faaliyet gelirleri"
+          - code: "cost_of_sales"
+            label_tr: "Satışların Maliyeti"
+            order: 2
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "satışların maliyeti (-)"
+              - "satışların maliyeti"
+              - "satılan malların maliyeti"
+              - "hizmet maliyeti"
+          - code: "gross_profit"
+            label_tr: "Brüt Kâr"
+            order: 3
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "brüt kar (zarar)"
+              - "brüt kar"
+              - "ticari faaliyetlerden brüt kar (zarar)"
+              - "ticari faaliyetlerden brüt kar"
+              - "satış karı (zararı)"
+              - "brüt kar/zarar"
+          - code: "marketing_expenses"
+            label_tr: "Pazarlama, Satış ve Dağıtım Giderleri"
+            order: 4
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "pazarlama, satış ve dağıtım giderleri (-)"
+              - "pazarlama, satış ve dağıtım giderleri"
+              - "pazarlama giderleri (-)"
+              - "pazarlama giderleri"
+          - code: "admin_expenses"
+            label_tr: "Genel Yönetim Giderleri"
+            order: 5
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "genel yönetim giderleri (-)"
+              - "genel yönetim giderleri"
+          - code: "rd_expenses"
+            label_tr: "Araştırma ve Geliştirme Giderleri"
+            order: 6
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "araştırma ve geliştirme giderleri (-)"
+              - "araştırma ve geliştirme giderleri"
+          - code: "operating_profit"
+            label_tr: "Esas Faaliyet Kârı"
+            order: 7
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "esas faaliyet karı (zararı)"
+              - "esas faaliyet karı"
+              - "faaliyet karı (zararı)"
+              - "faaliyet karı"
+              - "esas faaliyetlerden kar (zarar)"
+          - code: "ebitda"
+            label_tr: "FAVÖK"
+            order: 8
+            is_subtotal: true
+            is_negative: false
+            derived: true
+            aliases:
+              - "favök"
+          - code: "financial_income"
+            label_tr: "Esas Faaliyet Dışı Finansal Gelirler"
+            order: 9
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "(esas faaliyet dışı) finansal gelirler"
+              - "finansman gelirleri"
+              - "esas faaliyet dışı finansal gelirler"
+          - code: "financial_expense"
+            label_tr: "Esas Faaliyet Dışı Finansal Giderler"
+            order: 10
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "(esas faaliyet dışı) finansal giderler (-)"
+              - "(esas faaliyet dışı) finansal giderler"
+              - "finansman giderleri (-)"
+              - "finansman giderleri"
+              - "esas faaliyet dışı finansal giderler (-)"
+              - "esas faaliyet dışı finansal giderler"
+          - code: "net_financial_income"
+            label_tr: "Net Finansman Geliri / (Gideri)"
+            order: 11
+            is_subtotal: false
+            is_negative: false
+            derived: true
+            aliases: []
+          - code: "profit_before_tax"
+            label_tr: "Vergi Öncesi Kâr"
+            order: 12
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "sürdürülen faaliyetler vergi öncesi karı (zararı)"
+              - "sürdürülen faaliyetler vergi öncesi karı"
+              - "vergi öncesi kar (zarar)"
+              - "vergi öncesi kar"
+              - "sürdürülen faaliyetlerden vergi öncesi kar (zarar)"
+          - code: "tax_expense"
+            label_tr: "Vergi Geliri / (Gideri)"
+            order: 13
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "sürdürülen faaliyetler vergi geliri (gideri)"
+              - "sürdürülen faaliyetler vergi gideri (geliri)"
+              - "vergi geliri (gideri)"
+              - "vergi gideri (geliri)"
+              - "dönem vergi geliri (gideri)"
+          - code: "net_income"
+            label_tr: "Net Dönem Kârı (Ana Ortaklık)"
+            order: 14
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "ana ortaklık payları"
+              - "dönem net kar/zararı"
+              - "dönem karı (zararı)"
+              - "sürdürülen faaliyetler dönem karı (zararı)"
+        helpers:
+          financial_income:
+            - "(esas faaliyet dışı) finansal gelirler"
+            - "finansman gelirleri"
+            - "esas faaliyet dışı finansal gelirler"
+          financial_expense:
+            - "(esas faaliyet dışı) finansal giderler (-)"
+            - "(esas faaliyet dışı) finansal giderler"
+            - "finansman giderleri (-)"
+            - "finansman giderleri"
+            - "esas faaliyet dışı finansal giderler (-)"
+            - "esas faaliyet dışı finansal giderler"
+          depreciation_amortization:
+            - "amortisman giderleri"
+            - "amortisman ve itfa giderleri"
+            - "amortisman ve itfa payları"
+            - "amortisman ve itfa gideri ile ilgili düzeltmeler"
+            - "amortisman"
+
+      balance:
+        bar_base_code: "total_assets"
+        lines:
+          - code: "cash_and_equivalents"
+            label_tr: "Nakit ve Nakit Benzerleri"
+            order: 1
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "nakit ve nakit benzerleri"
+              - "hazır değerler"
+          - code: "short_term_financial_investments"
+            label_tr: "Finansal Yatırımlar (K.V.)"
+            order: 2
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "finansal yatırımlar"
+              - "kısa vadeli finansal yatırımlar"
+          - code: "trade_receivables"
+            label_tr: "Ticari Alacaklar"
+            order: 3
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "ticari alacaklar"
+              - "kısa vadeli ticari alacaklar"
+          - code: "inventories"
+            label_tr: "Stoklar"
+            order: 4
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "stoklar"
+          - code: "other_current_assets"
+            label_tr: "Diğer Dönen Varlıklar"
+            order: 5
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "diğer dönen varlıklar"
+          - code: "total_current_assets"
+            label_tr: "Toplam Dönen Varlıklar"
+            order: 6
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "toplam dönen varlıklar"
+              - "dönen varlıklar"
+          - code: "long_term_financial_investments"
+            label_tr: "Finansal Yatırımlar (U.V.)"
+            order: 7
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "finansal yatırımlar"
+              - "uzun vadeli finansal yatırımlar"
+          - code: "right_of_use_assets"
+            label_tr: "Kullanım Hakkı Varlıkları"
+            order: 8
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "kullanım hakkı varlıkları"
+          - code: "tangible_assets"
+            label_tr: "Maddi Duran Varlıklar"
+            order: 9
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "maddi duran varlıklar"
+          - code: "intangible_assets"
+            label_tr: "Maddi Olmayan Duran Varlıklar"
+            order: 10
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "maddi olmayan duran varlıklar"
+          - code: "other_non_current_assets"
+            label_tr: "Diğer Duran Varlıklar"
+            order: 11
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "diğer duran varlıklar"
+          - code: "total_non_current_assets"
+            label_tr: "Toplam Duran Varlıklar"
+            order: 12
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "toplam duran varlıklar"
+              - "duran varlıklar"
+          - code: "total_assets"
+            label_tr: "Toplam Varlıklar"
+            order: 13
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "toplam varlıklar"
+              - "aktif toplamı"
+              - "toplam aktifler"
+          - code: "short_term_debt"
+            label_tr: "Kısa Vadeli Finansal Borçlar"
+            order: 14
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "finansal borçlar"
+              - "kısa vadeli borçlanmalar"
+              - "uzun vadeli borçlanmaların kısa vadeli kısımları"
+          - code: "trade_payables"
+            label_tr: "Ticari Borçlar"
+            order: 15
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "ticari borçlar"
+              - "kısa vadeli ticari borçlar"
+          - code: "short_term_deferred_income"
+            label_tr: "Ertelenmiş Gelirler (K.V.)"
+            order: 16
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "ertelenmiş gelirler (müşteri söz. doğan yük. dış.kal.)"
+              - "ertelenmiş gelirler"
+              - "kısa vadeli ertelenmiş gelirler"
+          - code: "short_term_provisions"
+            label_tr: "Borç Karşılıkları (K.V.)"
+            order: 17
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "borç karşılıkları"
+              - "kısa vadeli karşılıklar"
+          - code: "other_current_liabilities"
+            label_tr: "Diğer Kısa Vadeli Yükümlülükler"
+            order: 18
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "diğer kısa vadeli yükümlülükler"
+          - code: "total_current_liabilities"
+            label_tr: "Toplam Kısa Vadeli Yükümlülükler"
+            order: 19
+            is_subtotal: true
+            is_negative: true
+            aliases:
+              - "toplam kısa vadeli yükümlülükler"
+              - "kısa vadeli yükümlülükler"
+          - code: "long_term_debt"
+            label_tr: "Uzun Vadeli Finansal Borçlar"
+            order: 20
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "uzun vadeli borçlanmalar"
+              - "finansal borçlar"
+          - code: "long_term_provisions"
+            label_tr: "Uzun Vadeli Karşılıklar"
+            order: 21
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "uzun vadeli karşılıklar"
+              - "çalışanlara sağlanan faydalara ilişkin uzun vadeli karşılıklar"
+          - code: "deferred_tax_liability"
+            label_tr: "Ertelenmiş Vergi Yükümlülüğü"
+            order: 22
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "ertelenmiş vergi yükümlülüğü"
+          - code: "long_term_deferred_income"
+            label_tr: "Ertelenmiş Gelirler (U.V.)"
+            order: 23
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "ertelenmiş gelirler (müşteri söz.doğan yük. dış.kal.)"
+              - "ertelenmiş gelirler (müşteri söz. doğan yük. dış.kal.)"
+              - "ertelenmiş gelirler"
+              - "uzun vadeli ertelenmiş gelirler"
+          - code: "other_non_current_liabilities"
+            label_tr: "Diğer Uzun Vadeli Yükümlülükler"
+            order: 24
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "diğer uzun vadeli yükümlülükler"
+          - code: "total_non_current_liabilities"
+            label_tr: "Toplam Uzun Vadeli Yükümlülükler"
+            order: 25
+            is_subtotal: true
+            is_negative: true
+            aliases:
+              - "toplam uzun vadeli yükümlülükler"
+              - "uzun vadeli yükümlülükler"
+          - code: "equity"
+            label_tr: "Özkaynaklar (Ana Ortaklık)"
+            order: 26
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "ana ortaklığa ait özkaynaklar"
+              - "toplam özkaynaklar"
+              - "özkaynaklar"
+          - code: "paid_in_capital"
+            label_tr: "Ödenmiş Sermaye"
+            order: 27
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "ödenmiş sermaye"
+              - "sermaye"
+          - code: "fx_translation_reserves"
+            label_tr: "Yabancı Para Çevrim Farkları"
+            order: 28
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "yabancı para çevrim farkları"
+          - code: "restricted_reserves"
+            label_tr: "Kârdan Ayrılan Kısıtlanmış Yedekler"
+            order: 29
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "kardan ayrılan kısıtlanmış yedekler"
+              - "kârdan ayrılan kısıtlanmış yedekler"
+          - code: "retained_earnings"
+            label_tr: "Geçmiş Yıllar Kâr/Zararları"
+            order: 30
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "geçmiş yıllar kar/zararları"
+              - "geçmiş yıllar karları veya zararları"
+              - "geçmiş yıllar karları (zararları)"
+          - code: "other_equity_items"
+            label_tr: "Diğer Özsermaye Kalemleri"
+            order: 31
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "diğer özsermaye kalemleri"
+
+      cashflow:
+        bar_base_code: null
+        lines:
+          - code: "operating_cf"
+            label_tr: "İşletme Faaliyetlerinden Nakit Akışı"
+            order: 1
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "işletme faaliyetlerinden kaynaklanan net nakit"
+              - "işletme faaliyetlerinden nakit akışları"
+              - "faaliyetlerden elde edilen nakit akışları"
+          - code: "investing_cf"
+            label_tr: "Yatırım Faaliyetlerinden Nakit Akışı"
+            order: 2
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "yatırım faaliyetlerinden kaynaklanan net nakit"
+              - "yatırım faaliyetlerinden nakit akışları"
+          - code: "capex"
+            label_tr: "Yatırım Harcamaları (CapEx)"
+            order: 3
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "sabit sermaye yatırımları"
+              - "maddi ve maddi olmayan duran varlıkların alımından kaynaklanan nakit çıkışları"
+              - "maddi duran varlık alımı"
+              - "duran varlık alımından kaynaklanan nakit çıkışları"
+          - code: "financing_cf"
+            label_tr: "Finansman Faaliyetlerinden Nakit Akışı"
+            order: 4
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "finansman faaliyetlerinden kaynaklanan net nakit"
+              - "finansman faaliyetlerinden nakit akışları"
+          - code: "free_cash_flow"
+            label_tr: "Serbest Nakit Akışı (FCF)"
+            order: 5
+            is_subtotal: true
+            is_negative: false
+            derived: true
+            aliases:
+              - "serbest nakit akışı"
+          - code: "ending_cash"
+            label_tr: "Dönem Sonu Nakit ve Benzerleri"
+            order: 6
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "dönem sonu nakit ve nakit benzerleri"
+              - "dönem sonundaki nakit ve nakit benzerleri"
+
+    ratios:
+      - code: "gross_margin"
+        label_tr: "Brüt Kâr Marjı"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "cost_to_revenue"
+        label_tr: "Maliyet / Satışlar Oranı"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "ebitda_margin"
+        label_tr: "FAVÖK Marjı"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "operating_margin"
+        label_tr: "Esas Faaliyet Marjı"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "net_margin"
+        label_tr: "Net Kâr Marjı"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "roe"
+        label_tr: "Özkaynak Kârlılığı (ROE)"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "roa"
+        label_tr: "Aktif Kârlılığı (ROA)"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "current_ratio"
+        label_tr: "Cari Oran"
+        category: "Likidite"
+        unit: "ratio"
+      - code: "quick_ratio"
+        label_tr: "Asit-Test (Likidite) Oranı"
+        category: "Likidite"
+        unit: "ratio"
+      - code: "cash_ratio"
+        label_tr: "Nakit Oran"
+        category: "Likidite"
+        unit: "ratio"
+      - code: "net_debt"
+        label_tr: "Net Borç"
+        category: "Borçluluk"
+        unit: "tl"
+      - code: "net_debt_to_ebitda"
+        label_tr: "Net Borç / FAVÖK"
+        category: "Borçluluk"
+        unit: "ratio"
+      - code: "net_debt_to_equity"
+        label_tr: "Net Borç / Özkaynak"
+        category: "Borçluluk"
+        unit: "ratio"
+      - code: "leverage_ratio"
+        label_tr: "Finansal Kaldıraç"
+        category: "Borçluluk"
+        unit: "pct"
+      - code: "equity_ratio"
+        label_tr: "Özkaynak Oranı"
+        category: "Bilanço Yapısı"
+        unit: "pct"
+      - code: "fcf_margin"
+        label_tr: "Serbest Nakit Akışı Marjı"
+        category: "Nakit & Verimlilik"
+        unit: "pct"
+      - code: "cash_conversion"
+        label_tr: "Nakit Dönüşüm Oranı"
+        category: "Nakit & Verimlilik"
+        unit: "pct"
+      - code: "asset_turnover"
+        label_tr: "Aktif Devir Hızı"
+        category: "Nakit & Verimlilik"
+        unit: "ratio"
+
+  bank:
+    financial_group: "UFRS"
+    headline_line: "interest_income"
+    headline_label: "Faiz Gelirleri"
+    statements:
+      income:
+        bar_base_code: "interest_income"
+        lines:
+          - code: "interest_income"
+            label_tr: "Faiz Gelirleri"
+            order: 1
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "i. faiz gelirleri"
+              - "faiz gelirleri"
+          - code: "interest_expense"
+            label_tr: "Faiz Giderleri"
+            order: 2
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "ii. faiz giderleri"
+              - "faiz giderleri (-)"
+              - "faiz giderleri"
+          - code: "net_interest_income"
+            label_tr: "Net Faiz Geliri"
+            order: 3
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "iii. net faiz geliri/gideri (i - ii)"
+              - "net faiz geliri"
+              - "net faiz geliri/gideri"
+          - code: "net_fee_income"
+            label_tr: "Net Ücret ve Komisyon Gelirleri"
+            order: 4
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "iv. net ücret ve komisyon gelirleri/giderleri"
+              - "net ücret ve komisyon gelirleri"
+              - "net ücret ve komisyon gelirleri/giderleri"
+          - code: "trading_income"
+            label_tr: "Ticari Kâr / Zarar (Net)"
+            order: 5
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "vi. ticari kar/zarar (net)"
+              - "ticari kar/zarar (net)"
+              - "ticari kar/zarar"
+          - code: "expected_credit_loss"
+            label_tr: "Beklenen Zarar Karşılıkları"
+            order: 6
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "ix. beklenen zarar karşılıkları (-)"
+              - "beklenen zarar karşılıkları"
+              - "kredi ve diğer alacaklar değer düşüş karşılığı (-)"
+          - code: "operating_expenses"
+            label_tr: "Diğer Faaliyet Giderleri"
+            order: 7
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "xi. diğer faaliyet giderleri (-)"
+              - "diğer faaliyet giderleri (-)"
+              - "diğer faaliyet giderleri"
+          - code: "net_income"
+            label_tr: "Net Dönem Kârı"
+            order: 8
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "xxv. net dönem karı/zararı"
+              - "net dönem karı/zararı"
+              - "dönem net karı/zararı"
+              - "net dönem karı"
+              - "dönem net kar/zararı"
+
+      balance:
+        bar_base_code: "total_assets"
+        lines:
+          - code: "cash_and_cb"
+            label_tr: "Nakit ve Merkez Bankası"
+            order: 1
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "nakit değerler ve merkez bankası"
+              - "i. nakit değerler ve merkez bankası"
+              - "nakit ve nakit benzerleri"
+              - "nakit ve merkez bankası"
+          - code: "securities"
+            label_tr: "Menkul Değerler"
+            order: 2
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "finansal varlıklar (net)"
+              - "satılmaya hazır finansal varlıklar (net)"
+              - "gerçeğe uygun değer farkı diğer kapsamlı gelire yansıtılan finansal varlıklar"
+              - "itfa edilmiş maliyeti ile ölçülen finansal varlıklar"
+          - code: "loans"
+            label_tr: "Krediler"
+            order: 3
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "krediler"
+              - "krediler ve alacaklar"
+              - "iv. krediler"
+          - code: "total_assets"
+            label_tr: "Toplam Aktifler"
+            order: 4
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "aktif toplamı"
+              - "toplam aktifler"
+              - "toplam varlıklar"
+              - "varlık toplamı"
+          - code: "deposits"
+            label_tr: "Mevduatlar"
+            order: 5
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "i. mevduat"
+              - "mevduat"
+              - "mevduatlar"
+          - code: "borrowings"
+            label_tr: "Alınan Krediler ve İhraçlar"
+            order: 6
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "iii. alınan krediler"
+              - "alınan krediler"
+              - "ihraç edilen menkul kıymetler (net)"
+          - code: "equity"
+            label_tr: "Özkaynaklar"
+            order: 7
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "xv. özkaynaklar"
+              - "özkaynaklar"
+              - "ana ortaklığa ait özkaynaklar"
+              - "toplam özkaynaklar"
+
+    ratios:
+      - code: "loans_to_deposits"
+        label_tr: "Kredi / Mevduat Oranı"
+        category: "Bilanço Yapısı"
+        unit: "pct"
+      - code: "net_interest_share"
+        label_tr: "Net Faiz / Faiz Geliri"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "net_margin"
+        label_tr: "Net Kâr / Faiz Geliri"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "leverage_ratio"
+        label_tr: "Finansal Kaldıraç"
+        category: "Borçluluk"
+        unit: "pct"
+      - code: "equity_ratio"
+        label_tr: "Özkaynak / Aktif Oranı"
+        category: "Bilanço Yapısı"
+        unit: "pct"
+      - code: "roe"
+        label_tr: "Özkaynak Kârlılığı (ROE)"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "roa"
+        label_tr: "Aktif Kârlılığı (ROA)"
+        category: "Kârlılık"
+        unit: "pct"
+
+  insurance:
+    financial_group: "UFRS"
+    headline_line: "earned_premiums"
+    headline_label: "Kazanılmış Primler"
+    statements:
+      income:
+        bar_base_code: "earned_premiums"
+        lines:
+          - code: "earned_premiums"
+            label_tr: "Kazanılmış Primler"
+            order: 1
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "1- kazanılmış primler (reasürör payı düşülmüş olarak)"
+              - "a- kazanılmış primler (reasürör payı düşülmüş olarak)"
+              - "kazanılmış primler"
+              - "a- hayat dışı teknik gelir"
+              - "hayat dışı teknik gelir"
+              - "hayat teknik gelir"
+              - "teknik gelir"
+              - "toplam teknik gelir"
+          - code: "technical_expenses"
+            label_tr: "Teknik Giderler ve Hasarlar"
+            order: 2
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "b- hayat dışı teknik gider(-)"
+              - "hayat dışı teknik giderler (-)"
+              - "teknik giderler (-)"
+              - "gerçekleşen tazminatlar"
+              - "toplam teknik giderler"
+          - code: "technical_balance"
+            label_tr: "Teknik Bölüm Dengesi"
+            order: 3
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "c- teknik bölüm dengesi - hayat dışı"
+              - "teknik bölüm dengesi"
+              - "teknik bölüm dengesi-hayat dışı"
+              - "teknik kar"
+          - code: "investment_income"
+            label_tr: "Yatırım Gelirleri"
+            order: 4
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "d- yatırım gelirleri"
+              - "yatırım gelirleri"
+              - "net yatırım geliri"
+          - code: "net_income"
+            label_tr: "Net Dönem Kârı"
+            order: 5
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "dönem net karı veya zararı"
+              - "dönem net karı"
+              - "net dönem karı"
+              - "dönem net kar/zararı"
+
+      balance:
+        bar_base_code: "total_assets"
+        lines:
+          - code: "cash_and_investments"
+            label_tr: "Nakit ve Finansal Varlıklar"
+            order: 1
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "b- finansal varlıklar ile riski sigortalılara ait finansal yatırımlar"
+              - "finansal varlıklar ve riski sigortalılara ait finansal yatırımlar"
+              - "finansal varlıklar"
+              - "a- nakit ve nakit benzeri varlıklar"
+              - "nakit ve nakit benzerleri"
+              - "hazır değerler"
+          - code: "technical_provisions"
+            label_tr: "Teknik Karşılıklar"
+            order: 2
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "sigortacılık teknik karşılıkları"
+              - "teknik karşılıklar"
+          - code: "total_assets"
+            label_tr: "Toplam Aktifler"
+            order: 3
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "aktif toplamı"
+              - "toplam aktifler"
+              - "varlıklar toplamı"
+          - code: "equity"
+            label_tr: "Özkaynaklar"
+            order: 4
+            is_subtotal: true
+            is_negative: false
+            aliases:
+              - "özsermaye"
+              - "özkaynaklar"
+              - "ana ortaklığa ait özkaynaklar"
+              - "özsermaye toplamı"
+
+    ratios:
+      - code: "technical_margin"
+        label_tr: "Teknik Kârlılık Marjı"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "claims_ratio"
+        label_tr: "Teknik Gider / Prim Oranı"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "net_margin"
+        label_tr: "Net Kâr / Kazanılmış Prim"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "equity_ratio"
+        label_tr: "Özkaynak / Aktif Oranı"
+        category: "Bilanço Yapısı"
+        unit: "pct"
+      - code: "roe"
+        label_tr: "Özkaynak Kârlılığı (ROE)"
+        category: "Kârlılık"
+        unit: "pct"
+      - code: "roa"
+        label_tr: "Aktif Kârlılığı (ROA)"
+        category: "Kârlılık"
+        unit: "pct"
