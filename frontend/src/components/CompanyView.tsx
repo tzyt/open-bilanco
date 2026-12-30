@@ -140,19 +140,6 @@ export function CompanyView({ initialData }: CompanyViewProps) {
     });
   };
 
-  const jumpToSection = (id: string) => {
-    setOpenSections((prev) => {
-      if (prev.has(id)) return prev;
-      const next = new Set(prev);
-      next.add(id);
-      return next;
-    });
-    window.requestAnimationFrame(() => {
-      const el = document.getElementById(`section-${id}`);
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  };
-
   const toggleAll = () => {
     if (allOpen) {
       setOpenSections(new Set());
@@ -286,26 +273,9 @@ export function CompanyView({ initialData }: CompanyViewProps) {
         </div>
       </div>
 
-      {/* Quick-Jump Shortcuts + Period Toggle */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {accordionSections.map((sec, idx) => {
-            const isOpen = openSections.has(sec.id);
-            return (
-              <button
-                key={sec.id}
-                type="button"
-                onClick={() => jumpToSection(sec.id)}
-                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
-                  isOpen
-                    ? "border-line-strong bg-surface-subtle text-ink"
-                    : "border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink"
-                }`}
-              >
-                {idx + 1}. {sec.shortTitle}
-              </button>
-            );
-          })}
+      {/* Controls + Period Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
           {accordionSections.length > 0 && (
             <button
               type="button"

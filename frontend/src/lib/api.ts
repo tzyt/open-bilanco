@@ -18,7 +18,9 @@ function getBaseUrl(): string {
 async function fetchJson<T>(path: string, revalidate = 300): Promise<T | null> {
   try {
     const res = await fetch(`${getBaseUrl()}${path}`, {
-      next: typeof window === "undefined" ? { revalidate } : undefined,
+      ...(revalidate === 0
+        ? { cache: "no-store" as const }
+        : { next: typeof window === "undefined" ? { revalidate } : undefined }),
       headers: { Accept: "application/json" },
     });
     if (!res.ok) return null;
@@ -68,7 +70,7 @@ export async function getCompanyStatements(
 ): Promise<StatementsResponse | null> {
   return fetchJson<StatementsResponse>(
     `/companies/${encodeURIComponent(ticker.toUpperCase())}/statements?view=${view}&limit=${limit}`,
-    180
+    0
   );
 }
 

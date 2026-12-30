@@ -504,7 +504,6 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
 
   // Standard template (sanayi, ticaret, hizmet, holding, GYO)
   const rev = getLineValues(data, "income", "revenue", chronoPeriods);
-  const revYoy = getLineYoyValues(data, "income", "revenue", chronoPeriods);
   const cos = getLineValues(data, "income", "cost_of_sales", chronoPeriods, { abs: true });
   const grossProfit = getLineValues(data, "income", "gross_profit", chronoPeriods);
   const op = getLineValues(data, "income", "operating_profit", chronoPeriods);
@@ -514,6 +513,15 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
   const netFinInc = getLineValues(data, "income", "net_financial_income", chronoPeriods);
   const finInc = getLineValues(data, "income", "financial_income", chronoPeriods);
   const finExp = getLineValues(data, "income", "financial_expense", chronoPeriods);
+  const invInc = getLineValues(data, "income", "investment_income", chronoPeriods);
+  const invExp = getLineValues(data, "income", "investment_expense", chronoPeriods);
+  const eqMethodInc = getLineValues(data, "income", "equity_method_income", chronoPeriods);
+  const netInvInc = getLineValues(data, "income", "net_investment_income", chronoPeriods);
+  const hasInvData =
+    hasNonZeroValue(netInvInc) ||
+    hasNonZeroValue(invInc) ||
+    hasNonZeroValue(invExp) ||
+    hasNonZeroValue(eqMethodInc);
   const tax = getLineValues(data, "income", "tax_expense", chronoPeriods);
   const ni = getLineValues(data, "income", "net_income", chronoPeriods);
 
@@ -626,6 +634,19 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
   });
 
   const opCf = getLineValues(data, "cashflow", "operating_cf", chronoPeriods);
+  const hasOpCf = hasAnyValue(opCf);
+  const opCfMinusOp = chronoPeriods.map((_, i) => {
+    const c = opCf[i];
+    const p = op[i];
+    if (c === null || p === null) return null;
+    return c - p;
+  });
+  const opCfToOpPct = chronoPeriods.map((_, i) => {
+    const c = opCf[i];
+    const p = op[i];
+    if (c === null || p === null || p <= 0) return null;
+    return Number(((c / p) * 100).toFixed(1));
+  });
   const fcf = getLineValues(data, "cashflow", "free_cash_flow", chronoPeriods);
   const fcfYoy = getLineYoyValues(data, "cashflow", "free_cash_flow", chronoPeriods);
   const capex = getLineValues(data, "cashflow", "capex", chronoPeriods);
@@ -668,7 +689,7 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
       shortTitle: "Finansman & Getiri",
       question: "Finansman yükü kârı eritiyor mu, özkaynak ve aktif getirisi ne düzeyde?",
       guidance:
-        "Esas faaliyet dışı finansman gelir/gider dengesinin net kâra etkisine ve yıllıklandırılmış ROE/ROA eğilimine bakın.",
+        "Esas faaliyet dışı finansman gelir/gider dengesinin ve yatırım faaliyetlerinden gelen kâr/zararın net kâra etkisine, ayrıca yıllıklandırılmış ROE/ROA eğilimine bakın.",
     },
     {
       id: "std-cashflow",
@@ -702,26 +723,6 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
       ],
       lines: [
         { id: "cos", label: "Satışların Maliyeti", color: CB.vermilion, values: cos, unit: "tl", axis: "left" },
-      ],
-    },
-    {
-      id: "std-op-margin-sales-growth",
-      category: "std-growth-profit",
-      title: "Net Faaliyet Kârı & Satışların Artışı",
-      subtitle: "Net faaliyet kârı (sütun, Milyon TL) ve yıllık satış artışı (çizgi, %)",
-      formulaHint: "Net Faaliyet Kârı = Esas Faaliyet Kârı (Zararı) · Satışların Artışı = Aynı döneme göre yıllık (YoY) ciro değişimi",
-      barMode: "grouped",
-      leftUnit: "tl",
-      rightUnit: "pct",
-      bars: [
-        { id: "op", label: "Net Faaliyet Kârı", color: CB.blue, values: op },
-      ],
-      lines: [
-        { id: "rev_yoy", label: "Satışların Artışı (YoY)", color: CB.amber, values: revYoy, unit: "pct", signed: true, axis: "right", dashArray: "6 3" },
-      ],
-      referenceLines: [{ value: 0, label: "0%", color: "#CBD5E1", axis: "right" }],
-      extraTooltipRows: [
-        { label: "Faaliyet Kâr Marjı", values: opMargin, unit: "pct" },
       ],
     },
     {
@@ -782,17 +783,40 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
     {
       id: "std-operating-profit",
       category: "std-growth-profit",
-      title: "Esas Faaliyet Kârı",
-      subtitle: "Esas faaliyet kârı (zararı) · Milyon TL",
-      formulaHint: "Esas Faaliyet Kârı = Brüt Kâr − Faaliyet Giderleri ± Diğer Faaliyet Gelir/Giderleri",
+      title: hasOpCf
+        ? "Esas Faaliyet Kârı & İşletme Nakit Akışı"
+        : "Esas Faaliyet Kârı",
+      subtitle: hasOpCf
+        ? "Esas faaliyet kârı (sütun) ve işletme faaliyetlerinden nakit akışı (çizgi) · Milyon TL"
+        : "Esas faaliyet kârı (zararı) · Milyon TL",
+      formulaHint: hasOpCf
+        ? "Esas Faaliyet Kârı (sütun) ile İşletme Faaliyetlerinden Nakit Akışı (çizgi) karşılaştırması · Çizginin sütunların üzerinde seyretmesi kârın güçlü şekilde nakde dönüştüğünü gösterir."
+        : "Esas Faaliyet Kârı = Brüt Kâr − Faaliyet Giderleri ± Diğer Faaliyet Gelir/Giderleri",
       barMode: "grouped",
       leftUnit: "tl",
       bars: [
-        { id: "op_bar", label: "Esas Faaliyet Kârı", color: CB.blue, values: op },
+        { id: "op_bar", label: "Esas Faaliyet Kârı", color: hasOpCf ? CB.sky : CB.blue, values: op },
       ],
+      lines: [
+        {
+          id: "op_cf_line",
+          label: "İşletme Nakit Akışı",
+          color: CB.ink,
+          values: opCf,
+          unit: "tl" as const,
+          axis: "left" as const,
+        },
+      ].filter((l) => hasAnyValue(l.values)),
+      referenceLines: [{ value: 0, label: "0", color: "#CBD5E1", axis: "left" }],
       extraTooltipRows: [
         { label: "Faaliyet Kâr Marjı", values: opMargin, unit: "pct" },
-        { label: "Yıllık Değişim (YoY)", values: opYoy, unit: "pct" },
+        { label: hasOpCf ? "Faaliyet Kârı YoY" : "Yıllık Değişim (YoY)", values: opYoy, unit: "pct" },
+        ...(hasOpCf
+          ? [
+              { label: "Nakit Akışı / Faaliyet Kârı", values: opCfToOpPct, unit: "pct" as const },
+              { label: "Fark (Nakit − Faaliyet Kârı)", values: opCfMinusOp, unit: "tl" as const },
+            ]
+          : []),
       ],
     },
 
@@ -813,6 +837,35 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
         { id: "fe_line", label: "Esas Faaliyet Dışı Fin. Gider", color: CB.vermilion, values: finExp, unit: "tl" as const, axis: "left" as const, dashArray: "6 3" },
       ].filter((l) => hasNonZeroValue(l.values)),
     },
+    ...(hasInvData
+      ? [
+          {
+            id: "std-investment-income-expense",
+            category: "std-operations-return",
+            title: "Yatırım Faaliyetleri Kâr / (Zarar)",
+            subtitle: "Yatırım gelir/giderleri ve özkaynak yöntemiyle değerlenen yatırımlardan net kâr/(zarar) · Milyon TL",
+            formulaHint:
+              "Net Yatırım Kârı / (Zararı) = Yatırım Faaliyetlerinden Gelirler + Yatırım Faaliyetlerinden Giderler + Özkaynak Yöntemiyle Değerlenen Yatırımlardan Paylar",
+            barMode: "grouped" as const,
+            leftUnit: "tl" as const,
+            bars: [
+              { id: "ninv_bar", label: "Net Yatırım Kâr / (Zararı)", color: CB.blue, values: netInvInc },
+            ],
+            referenceLines: [{ value: 0, label: "0", color: "#CBD5E1", axis: "left" as const }],
+            extraTooltipRows: [
+              ...(hasNonZeroValue(invInc)
+                ? [{ label: "Yatırım Gelirleri", values: invInc, unit: "tl" as const }]
+                : []),
+              ...(hasNonZeroValue(invExp)
+                ? [{ label: "Yatırım Giderleri", values: invExp, unit: "tl" as const }]
+                : []),
+              ...(hasNonZeroValue(eqMethodInc)
+                ? [{ label: "Özkaynak Yöntemi Payı", values: eqMethodInc, unit: "tl" as const }]
+                : []),
+            ],
+          },
+        ]
+      : []),
     {
       id: "std-roe-roa",
       category: "std-operations-return",
@@ -869,28 +922,6 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
 
     // 4. Borçluluk & Ödeme Gücü
     {
-      id: "std-debt-cash",
-      category: "std-debt-liquidity",
-      title: "Finansal Borçlar (Kısa & Uzun Vadeli) & Nakit",
-      subtitle: "Kısa ve uzun vadeli finansal borçlar (yığılmış sütun), nakit ve net borç (çizgi) · Milyon TL",
-      formulaHint:
-        "Toplam Finansal Borç = Kısa Vadeli + Uzun Vadeli Finansal Borçlar · Net Borç = Toplam Finansal Borç − Nakit (eksi değer net nakit pozisyonudur)",
-      barMode: "stacked",
-      leftUnit: "tl",
-      bars: [
-        { id: "st_debt", label: "K.V. Finansal Borç", color: CB.vermilion, values: stDebt },
-        { id: "lt_debt", label: "U.V. Finansal Borç", color: CB.amber, values: ltDebt },
-      ].filter((b) => hasAnyValue(b.values)),
-      lines: [
-        { id: "cash", label: "Nakit ve Benzerleri", color: CB.blue, values: cash, unit: "tl" as const, axis: "left" as const },
-        { id: "net_debt", label: "Net Borç", color: CB.ink, values: netDebtTl, unit: "tl" as const, axis: "left" as const, dashArray: "6 3" },
-      ].filter((l) => hasAnyValue(l.values)),
-      extraTooltipRows: [
-        { label: "Toplam Finansal Borç", values: totalDebt, unit: "tl" },
-        { label: "Net Borç / FAVÖK", values: netDebtToEbitda, unit: "ratio" },
-      ],
-    },
-    {
       id: "std-cash-vs-st-debt",
       category: "std-debt-liquidity",
       title: "Nakit vs. Kısa Vadeli Finansal Borç",
@@ -900,13 +931,35 @@ export function buildDashboardConfig(data: StatementsResponse): DashboardConfig 
       barMode: "grouped",
       leftUnit: "tl",
       bars: [
-        { id: "cs_cash", label: "Nakit ve Benzerleri", color: CB.teal, values: cash },
+        { id: "cs_cash", label: "Nakit ve Benzerleri", color: CB.ink, values: cash },
         { id: "cs_st_debt", label: "K.V. Finansal Borç", color: CB.vermilion, values: stDebt },
       ],
       extraTooltipRows: [
         { label: "Nakit / K.V. Borç", values: cashToStDebt, unit: "ratio" },
         { label: "Nakit − K.V. Borç", values: cashMinusStDebt, unit: "tl" },
         { label: "Finansal Yatırımlar (K.V.)", values: stFinInv, unit: "tl" },
+      ],
+    },
+    {
+      id: "std-debt-cash",
+      category: "std-debt-liquidity",
+      title: "Toplam Finansal Borç & Nakit",
+      subtitle: "Toplam finansal borç (sütun) ve nakit ve benzerleri (çizgi) · Milyon TL",
+      formulaHint:
+        "Toplam Finansal Borç = Kısa Vadeli + Uzun Vadeli Finansal Borçlar · Nakit çizgisi sütunun üzerindeyse şirket net nakit pozisyonundadır.",
+      barMode: "grouped",
+      leftUnit: "tl",
+      bars: [
+        { id: "total_debt", label: "Toplam Finansal Borç", color: CB.amber, values: totalDebt },
+      ].filter((b) => hasAnyValue(b.values)),
+      lines: [
+        { id: "cash", label: "Nakit ve Benzerleri", color: CB.ink, values: cash, unit: "tl" as const, axis: "left" as const },
+      ].filter((l) => hasAnyValue(l.values)),
+      extraTooltipRows: [
+        { label: "Net Borç", values: netDebtTl, unit: "tl" },
+        { label: "K.V. Finansal Borç", values: stDebt, unit: "tl" },
+        { label: "U.V. Finansal Borç", values: ltDebt, unit: "tl" },
+        { label: "Net Borç / FAVÖK", values: netDebtToEbitda, unit: "ratio" },
       ],
     },
     {

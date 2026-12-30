@@ -88,9 +88,41 @@ templates:
             derived: true
             aliases:
               - "favök"
+          - code: "investment_income"
+            label_tr: "Yatırım Faaliyetlerinden Gelirler"
+            order: 9
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "yatırım faaliyetlerinden gelirler"
+          - code: "investment_expense"
+            label_tr: "Yatırım Faaliyetlerinden Giderler"
+            order: 10
+            is_subtotal: false
+            is_negative: true
+            aliases:
+              - "yatırım faaliyetlerinden giderler (-)"
+              - "yatırım faaliyetlerinden giderler"
+          - code: "equity_method_income"
+            label_tr: "Özkaynak Yöntemiyle Değerlenen Yatırımlar Kâr/(Zarar) Payı"
+            order: 11
+            is_subtotal: false
+            is_negative: false
+            aliases:
+              - "özkaynak yöntemiyle değerlenen yatırımların kar/zararlarındaki paylar"
+              - "özkaynak yöntemiyle değerlenen yatırımların karlarından (zararlarından) paylar"
+              - "özkaynak yöntemiyle değerlenen yatırımların kar (zarar) payları"
+              - "özkaynak yöntemiyle değerlenen yatırımlardan paylar"
+          - code: "net_investment_income"
+            label_tr: "Net Yatırım Faaliyetleri Kârı / (Zararı)"
+            order: 12
+            is_subtotal: false
+            is_negative: false
+            derived: true
+            aliases: []
           - code: "financial_income"
             label_tr: "Esas Faaliyet Dışı Finansal Gelirler"
-            order: 9
+            order: 13
             is_subtotal: false
             is_negative: false
             aliases:
@@ -99,7 +131,7 @@ templates:
               - "esas faaliyet dışı finansal gelirler"
           - code: "financial_expense"
             label_tr: "Esas Faaliyet Dışı Finansal Giderler"
-            order: 10
+            order: 14
             is_subtotal: false
             is_negative: true
             aliases:
@@ -111,14 +143,14 @@ templates:
               - "esas faaliyet dışı finansal giderler"
           - code: "net_financial_income"
             label_tr: "Net Finansman Geliri / (Gideri)"
-            order: 11
+            order: 15
             is_subtotal: false
             is_negative: false
             derived: true
             aliases: []
           - code: "profit_before_tax"
             label_tr: "Vergi Öncesi Kâr"
-            order: 12
+            order: 16
             is_subtotal: true
             is_negative: false
             aliases:
@@ -129,7 +161,7 @@ templates:
               - "sürdürülen faaliyetlerden vergi öncesi kar (zarar)"
           - code: "tax_expense"
             label_tr: "Vergi Geliri / (Gideri)"
-            order: 13
+            order: 17
             is_subtotal: false
             is_negative: false
             aliases:
@@ -140,7 +172,7 @@ templates:
               - "dönem vergi geliri (gideri)"
           - code: "net_income"
             label_tr: "Net Dönem Kârı (Ana Ortaklık)"
-            order: 14
+            order: 18
             is_subtotal: true
             is_negative: false
             aliases:

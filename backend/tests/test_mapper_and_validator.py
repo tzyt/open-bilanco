@@ -43,6 +43,9 @@ def test_standard_mapping_vertical_and_validation() -> None:
         {"itemCode": "3CA", "itemDescTr": "Satışların Maliyeti (-)", "section": "income", "amount": -700_000_000},
         {"itemCode": "3CB", "itemDescTr": "Brüt Kar (Zarar)", "section": "income", "amount": 300_000_000},
         {"itemCode": "3D", "itemDescTr": "Esas Faaliyet Karı (Zararı)", "section": "income", "amount": 180_000_000},
+        {"itemCode": "3HA", "itemDescTr": "Yatırım Faaliyetlerinden Gelirler", "section": "income", "amount": 18_000_000},
+        {"itemCode": "3HAA", "itemDescTr": "Yatırım Faaliyetlerinden Giderler (-)", "section": "income", "amount": -3_000_000},
+        {"itemCode": "3HAC", "itemDescTr": "Özkaynak Yöntemiyle Değerlenen Yatırımların Kar/Zararlarındaki Paylar", "section": "income", "amount": 5_000_000},
         {"itemCode": "3HB", "itemDescTr": "(Esas Faaliyet Dışı) Finansal Gelirler", "section": "income", "amount": 25_000_000},
         {"itemCode": "3HC", "itemDescTr": "(Esas Faaliyet Dışı) Finansal Giderler (-)", "section": "income", "amount": -40_000_000},
         {"itemCode": "3IA", "itemDescTr": "Sürdürülen Faaliyetler Vergi Geliri (Gideri)", "section": "income", "amount": -30_000_000},
@@ -80,6 +83,10 @@ def test_standard_mapping_vertical_and_validation() -> None:
     assert mapped["income"]["cost_of_sales"] == -700_000_000
     assert mapped["income"]["gross_profit"] == 300_000_000
     assert mapped["income"]["ebitda"] == 220_000_000
+    assert mapped["income"]["investment_income"] == 18_000_000
+    assert mapped["income"]["investment_expense"] == -3_000_000
+    assert mapped["income"]["equity_method_income"] == 5_000_000
+    assert mapped["income"]["net_investment_income"] == 20_000_000
     assert mapped["income"]["financial_income"] == 25_000_000
     assert mapped["income"]["financial_expense"] == -40_000_000
     assert mapped["income"]["net_financial_income"] == -15_000_000

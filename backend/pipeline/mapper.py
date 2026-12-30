@@ -216,9 +216,16 @@ def map_raw_statement(
             inc["gross_profit"] = inc["revenue"] - abs(inc["cost_of_sales"])
 
         # Normalize negative presentation lines consistently
-        for neg_key in ("cost_of_sales", "marketing_expenses", "admin_expenses", "rd_expenses"):
+        for neg_key in ("cost_of_sales", "marketing_expenses", "admin_expenses", "rd_expenses", "investment_expense"):
             if neg_key in inc and inc[neg_key] > 0:
                 inc[neg_key] = -inc[neg_key]
+
+        if "net_investment_income" not in inc:
+            ii = inc.get("investment_income")
+            ie = inc.get("investment_expense")
+            em = inc.get("equity_method_income")
+            if ii is not None or ie is not None or em is not None:
+                inc["net_investment_income"] = (ii or 0) + (ie or 0) + (em or 0)
 
         if "net_financial_income" not in inc:
             fi = inc.get("financial_income", helpers.get("financial_income"))
