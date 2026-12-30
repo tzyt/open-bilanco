@@ -88,9 +88,41 @@ export function Header() {
           href="/"
           className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-ink"
         >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-[#0072B2] to-[#009E73] text-xs font-bold text-white shadow-sm">
-            AB
-          </span>
+          <svg
+            className="h-7 w-7 shrink-0 rounded-md shadow-sm"
+            viewBox="0 0 64 64"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="ab-header-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#0072B2" />
+                <stop offset="100%" stopColor="#009E73" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="url(#ab-header-grad)" />
+            <text
+              x="32"
+              y="25"
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="#FFFFFF"
+              fontSize="27"
+              fontWeight="700"
+              letterSpacing="-0.8"
+            >
+              AB
+            </text>
+            <line
+              x1="13"
+              y1="52"
+              x2="51"
+              y2="43"
+              stroke="#FFFFFF"
+              strokeWidth="4.2"
+              strokeLinecap="round"
+              strokeOpacity="0.95"
+            />
+          </svg>
           <span>AÇIK BİLANÇO</span>
         </Link>
 
